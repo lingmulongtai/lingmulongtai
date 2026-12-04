@@ -1,23 +1,23 @@
 {
  "username": "lingmulongtai",
  "source": "github",
- "generated_at": "2026-12-03T17:22:41Z",
+ "generated_at": "2026-12-04T22:38:13Z",
  "range": {
   "start": "2025-11-30",
-  "end": "2026-12-03"
+  "end": "2026-12-04"
  },
- "total_contributions": 9271,
- "active_days": 141,
- "avg_per_active_day": 65.8,
+ "total_contributions": 9334,
+ "active_days": 142,
+ "avg_per_active_day": 65.7,
  "current_streak": {
-  "length": 19,
+  "length": 20,
   "start": "2026-11-15",
-  "end": "2026-12-03"
+  "end": "2026-12-04"
  },
  "longest_streak": {
-  "length": 19,
+  "length": 20,
   "start": "2026-11-15",
-  "end": "2026-12-03"
+  "end": "2026-12-04"
  },
  "best_day": {
   "date": "2026-09-27",
@@ -83,7 +83,7 @@
   },
   {
    "month": "2026-12",
-   "total": 139
+   "total": 202
   }
  ],
  "days": [
@@ -1930,6 +1930,11 @@
   {
    "date": "2026-12-03",
    "count": 52,
+   "level": 1
+  },
+  {
+   "date": "2026-12-04",
+   "count": 63,
    "level": 1
   }
  ]
