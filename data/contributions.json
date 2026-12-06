@@ -1,23 +1,23 @@
 {
  "username": "lingmulongtai",
  "source": "github",
- "generated_at": "2026-12-05T22:23:55Z",
+ "generated_at": "2026-12-06T22:24:29Z",
  "range": {
-  "start": "2025-11-30",
-  "end": "2026-12-05"
+  "start": "2025-12-07",
+  "end": "2026-12-06"
  },
- "total_contributions": 9506,
+ "total_contributions": 9549,
  "active_days": 143,
- "avg_per_active_day": 66.5,
+ "avg_per_active_day": 66.8,
  "current_streak": {
-  "length": 21,
+  "length": 22,
   "start": "2026-11-15",
-  "end": "2026-12-05"
+  "end": "2026-12-06"
  },
  "longest_streak": {
-  "length": 21,
+  "length": 22,
   "start": "2026-11-15",
-  "end": "2026-12-05"
+  "end": "2026-12-06"
  },
  "best_day": {
   "date": "2026-09-27",
@@ -25,17 +25,13 @@
  },
  "busiest_weekday": {
   "name": "Sunday",
-  "total": 1711,
-  "avg": 32.3
+  "total": 1758,
+  "avg": 33.2
  },
  "monthly": [
   {
-   "month": "2025-11",
-   "total": 0
-  },
-  {
    "month": "2025-12",
-   "total": 4
+   "total": 0
   },
   {
    "month": "2026-01",
@@ -83,45 +79,10 @@
   },
   {
    "month": "2026-12",
-   "total": 374
+   "total": 421
   }
  ],
  "days": [
-  {
-   "date": "2025-11-30",
-   "count": 0,
-   "level": 0
-  },
-  {
-   "date": "2025-12-01",
-   "count": 0,
-   "level": 0
-  },
-  {
-   "date": "2025-12-02",
-   "count": 0,
-   "level": 0
-  },
-  {
-   "date": "2025-12-03",
-   "count": 0,
-   "level": 0
-  },
-  {
-   "date": "2025-12-04",
-   "count": 4,
-   "level": 1
-  },
-  {
-   "date": "2025-12-05",
-   "count": 0,
-   "level": 0
-  },
-  {
-   "date": "2025-12-06",
-   "count": 0,
-   "level": 0
-  },
   {
    "date": "2025-12-07",
    "count": 0,
@@ -1941,6 +1902,11 @@
    "date": "2026-12-05",
    "count": 172,
    "level": 2
+  },
+  {
+   "date": "2026-12-06",
+   "count": 47,
+   "level": 1
   }
  ]
 }
