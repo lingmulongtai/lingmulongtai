@@ -26,31 +26,64 @@ AI-assisted tools, 3D interactive experiences, sensor-driven prototypes, and cle
 
 <br>
 
-<h3><code>ryuta@github:~$ ls ./projects</code></h3>
+<h3><code>ryuta@github:~$ ls -l ./projects</code></h3>
 
-<p>
-  <b><a href="https://github.com/lingmulongtai/InstaFrame">InstaFrame</a></b> · <a href="https://lingmulongtai.github.io/InstaFrame/">Live Demo</a><br>
-  Browser-based photo &amp; video framing with EXIF captions, HEIC support, and local batch export<br>
-  <sub><code>JavaScript</code> · <code>Local Media Processing</code> · <code>Creator Tool</code></sub>
-</p>
-
-<p>
-  <b><a href="https://github.com/lingmulongtai/AeroGrid-3D">AeroGrid-3D</a></b> · <a href="https://aerogrid-3d-120246363924.us-west1.run.app">Live Demo</a><br>
-  Real-time 3D flight &amp; satellite tracking atlas with weather overlays<br>
-  <sub><code>TypeScript</code> · <code>3D Visualization</code> · <code>Google Cloud Run</code></sub>
-</p>
-
-<p>
-  <b><a href="https://github.com/lingmulongtai/OceanFPV">OceanFPV</a></b> · <a href="https://lingmulongtai.github.io/OceanFPV/">Live Demo</a><br>
-  Browser 3D FPV drone simulator with FFT ocean, ships, and Xbox / USB transmitter support<br>
-  <sub><code>TypeScript</code> · <code>WebGL / 3D</code> · <code>Hardware Input</code></sub>
-</p>
-
-<p>
-  <b><a href="https://github.com/lingmulongtai/CodexBar-android">CodexBar-android</a></b> · <a href="https://lingmulongtai.github.io/CodexBar-android/">Website</a><br>
-  Android dashboard &amp; home-screen widgets for AI service quotas, reset alerts, and usage history<br>
-  <sub><code>Kotlin</code> · <code>Jetpack Compose</code> · <code>AI Tooling</code></sub>
-</p>
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="24%">Project</th>
+      <th align="left" width="54%">Overview</th>
+      <th align="left" width="22%">Stack</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left" valign="top"><b><a href="https://github.com/lingmulongtai/KUAS-Photography-Club">KUAS Photography Club</a></b><br><sub><a href="https://kuas-photography-club.vercel.app">Official Website</a></sub></td>
+      <td align="left" valign="top">Official website for the KUAS Photography Club — activity guidelines, event planning, and club documentation.</td>
+      <td align="left" valign="top"><code>Astro</code> <code>TypeScript</code> <code>Vercel</code></td>
+    </tr>
+    <tr>
+      <td align="left" valign="top"><b><a href="https://github.com/lingmulongtai/GlassCode">GlassCode</a></b><br><sub>Android</sub></td>
+      <td align="left" valign="top">Unofficial Android Liquid Glass edition of T3 Code, built on the CodexBar-android UI system for mobile AI coding workflows.</td>
+      <td align="left" valign="top"><code>TypeScript</code> <code>Android</code> <code>Liquid&nbsp;Glass</code></td>
+    </tr>
+    <tr>
+      <td align="left" valign="top"><b><a href="https://github.com/lingmulongtai/Keylume">Keylume</a></b><br><sub><a href="https://github.com/lingmulongtai/Keylume">Windows</a> · <a href="https://github.com/lingmulongtai/Keylume-macOS">macOS</a></sub></td>
+      <td align="left" valign="top">Cross-platform MIDI companion with reactive lighting, physical-modeling piano, and practice tools. Currently supports Novation Launchkey MK4 61, with plans to expand hardware support via contributors and grow sound banks with AI.</td>
+      <td align="left" valign="top"><code>Rust</code> <code>MIDI&nbsp;/&nbsp;Audio</code> <code>macOS&nbsp;&amp;&nbsp;Win</code></td>
+    </tr>
+    <tr>
+      <td align="left" valign="top"><b><a href="https://github.com/lingmulongtai/DimToOff-windows">DimToOff-windows</a></b><br><sub>Windows</sub></td>
+      <td align="left" valign="top">Windows tray utility built for long AI-coding sessions — blanks laptop displays at minimum brightness or inactivity while keeping the PC awake.</td>
+      <td align="left" valign="top"><code>C#</code> <code>Windows&nbsp;Tray</code></td>
+    </tr>
+    <tr>
+      <td align="left" valign="top"><b><a href="https://github.com/lingmulongtai/InstaFrame">InstaFrame</a></b><br><sub><a href="https://lingmulongtai.github.io/InstaFrame/">Live Demo</a></sub></td>
+      <td align="left" valign="top">Browser-based photo &amp; video framing with EXIF captions, HEIC support, and local batch export.</td>
+      <td align="left" valign="top"><code>JavaScript</code> <code>Local&nbsp;Media</code></td>
+    </tr>
+    <tr>
+      <td align="left" valign="top"><b><a href="https://github.com/lingmulongtai/AeroGrid-3D">AeroGrid-3D</a></b><br><sub><a href="https://aerogrid-3d-120246363924.us-west1.run.app">Live Demo</a></sub></td>
+      <td align="left" valign="top">Real-time 3D flight &amp; satellite tracking atlas with weather overlays.</td>
+      <td align="left" valign="top"><code>TypeScript</code> <code>3D</code> <code>Cloud&nbsp;Run</code></td>
+    </tr>
+    <tr>
+      <td align="left" valign="top"><b><a href="https://github.com/lingmulongtai/CodexBar-android">CodexBar-android</a></b><br><sub><a href="https://lingmulongtai.github.io/CodexBar-android/">Website</a></sub></td>
+      <td align="left" valign="top">Android dashboard &amp; home-screen widgets for AI service quotas, reset alerts, and usage history.</td>
+      <td align="left" valign="top"><code>Kotlin</code> <code>Compose</code></td>
+    </tr>
+    <tr>
+      <td align="left" valign="top"><b><a href="https://github.com/lingmulongtai/Takibi">Takibi</a></b><br><sub><a href="https://lingmulongtai.github.io/Takibi/">Live Demo</a></sub></td>
+      <td align="left" valign="top">Photorealistic WebGL2 twilight beach campfire with infinite procedural crackling fire and surf audio.</td>
+      <td align="left" valign="top"><code>JavaScript</code> <code>WebGL2</code> <code>Web&nbsp;Audio</code></td>
+    </tr>
+    <tr>
+      <td align="left" valign="top"><b><a href="https://github.com/lingmulongtai/LiquidGlass-Android-Kit">LiquidGlass-Android-Kit</a></b><br><sub><a href="https://liquid-glass-android-kit.vercel.app/">Website</a></sub></td>
+      <td align="left" valign="top">Reusable native Liquid Glass UI components and Jetpack Compose starter kit ready to drop straight into Android apps.</td>
+      <td align="left" valign="top"><code>Kotlin</code> <code>Compose</code> <code>Design&nbsp;Kit</code></td>
+    </tr>
+  </tbody>
+</table>
 
 <br>
 
