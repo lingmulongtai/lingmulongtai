@@ -13,7 +13,7 @@ ASSETS = os.path.join(ROOT, "assets")
 
 USER = os.environ.get("GH_PROFILE_USER", "lingmulongtai")
 PROMPT = "ryuta@github"
-DISPLAY_NAME = "Ryuta Suzuki"
+DISPLAY_NAME = "Ryuta"
 
 FONT = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
 
@@ -72,7 +72,7 @@ def window(w, h, title, right="", scale=1.0):
         parts.append(f'<circle cx="{(20 + i * 17) * scale:g}" cy="{bar / 2:g}" r="{5.5 * scale:g}" fill="{dot}"/>')
     parts.append(
         f'<text x="{w / 2:g}" y="{bar / 2 + fs * 0.35:g}" fill="{MUTED}" font-size="{fs:g}" '
-        f'text-anchor="middle">{PROMPT}: ~$ {title}</text>'
+        f'text-anchor="middle">{PROMPT}:~$ {title}</text>'
     )
     if right:
         parts.append(

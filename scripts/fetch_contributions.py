@@ -162,7 +162,7 @@ if __name__ == "__main__":
     days, source = fetch_days()
     data = build(days, source)
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
-    with open(DATA_PATH, "w") as f:
+    with open(DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1)
         f.write("\n")
     print(

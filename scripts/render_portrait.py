@@ -78,8 +78,14 @@ rows = to_rows(load_photo())
 rng = random.Random(USER)
 bottom = ART_TOP + ART_H
 
+style = (
+    "@keyframes blink{50%{fill-opacity:0}}"
+    ".cur{animation:blink 1s steps(1) infinite}"
+    "@media (prefers-reduced-motion:reduce){"
+    ".art{clip-path:none!important}.drops{display:none!important}.cur{animation:none!important}}"
+)
 parts = [
-    svg_open(W, H, "@keyframes blink{50%{fill-opacity:0}}.cur{animation:blink 1s steps(1) infinite}"),
+    svg_open(W, H, style),
     window(W, H, "./portrait.sh", scale=SCALE),
     f'<defs><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="{PAD}" y1="{ART_TOP}" '
     f'x2="{PAD + ART_W}" y2="{bottom}">'
@@ -87,18 +93,19 @@ parts = [
     f'<stop offset="1" stop-color="{VIOLET}"/></linearGradient>',
 ]
 
-# one clip strip per column; each falls at its own pace
+# one clip strip per column; default height=ART_H keeps non-SMIL viewers complete
 timings = [(rng.uniform(*RAIN_START), rng.uniform(*RAIN_DUR)) for _ in range(COLS)]
 parts.append('<clipPath id="rain">')
 for c, (begin, dur) in enumerate(timings):
     parts.append(
-        f'<rect x="{PAD + c * CELL_W:.2f}" y="{ART_TOP:.1f}" width="{CELL_W + 0.4:.2f}" height="0">'
-        f'<animate attributeName="height" to="{ART_H:.1f}" begin="{begin:.2f}s" dur="{dur:.2f}s" fill="freeze"/></rect>'
+        f'<rect x="{PAD + c * CELL_W:.2f}" y="{ART_TOP:.1f}" width="{CELL_W + 0.4:.2f}" height="{ART_H:.1f}">'
+        f'<set attributeName="height" to="0" begin="0s"/>'
+        f'<animate attributeName="height" from="0" to="{ART_H:.1f}" begin="{begin:.2f}s" dur="{dur:.2f}s" fill="freeze"/></rect>'
     )
 parts.append("</clipPath></defs>")
 
 font = CELL_W / 0.6
-parts.append(f'<g clip-path="url(#rain)" fill="url(#ink)" font-size="{font:.2f}">')
+parts.append(f'<g class="art" clip-path="url(#rain)" fill="url(#ink)" font-size="{font:.2f}">')
 for r, line in enumerate(rows):
     if not line.strip():
         continue
@@ -110,7 +117,7 @@ for r, line in enumerate(rows):
 parts.append("</g>")
 
 # bright "drop" riding the leading edge of each column, gone once it lands
-parts.append(f'<g fill="{GLOW}">')
+parts.append(f'<g class="drops" fill="{GLOW}">')
 for c, (begin, dur) in enumerate(timings):
     parts.append(
         f'<rect x="{PAD + c * CELL_W:.2f}" y="{ART_TOP - CELL_H:.1f}" width="{CELL_W:.2f}" height="{CELL_H:.1f}" opacity="0">'

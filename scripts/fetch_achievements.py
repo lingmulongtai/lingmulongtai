@@ -160,7 +160,7 @@ def main():
         "badges": dict(sorted(badges.items())),
     }
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    with open(OUT_PATH, "w") as f:
+    with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1)
         f.write("\n")
     print("wrote data/achievements.json")
