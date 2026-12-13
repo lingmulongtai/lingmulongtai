@@ -112,8 +112,8 @@ class RenderTests(unittest.TestCase):
             svg = (root / "assets" / "achievements.svg").read_text(encoding="utf-8")
             ET.fromstring(svg)
             self.assertIn("&lt;x&amp;y&gt;", svg)
-            self.assertIn("not shown publicly", svg)
-            self.assertIn("NOT SHOWN", svg)
+            self.assertIn("not shown publicly:", svg)
+            self.assertNotIn(">LOCKED<", svg)
             self.assertNotIn(".t{opacity:0", svg)
             self.assertNotIn("transform-origin:left;transform:scaleX(0)", svg)
 
