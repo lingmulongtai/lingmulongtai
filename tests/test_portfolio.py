@@ -2,7 +2,6 @@ import importlib.util
 import json
 from pathlib import Path
 import sys
-import tempfile
 import unittest
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
@@ -39,83 +38,56 @@ def sample_projects(desc="Fast <tool> & demo \"app\""):
         },
         "total_stars": 30,
         "featured": {
-            "repo": "InstaFrame",
-            "cta_label": "Visit website",
-            "name": "InstaFrame",
+            "repo": "KUAS-Photography-Club",
+            "display_title": "KUAS Photography Club",
+            "summary": desc,
+            "preview": "kuas-photography-club.jpg",
+            "name": "KUAS-Photography-Club",
             "description": desc,
-            "language": "JavaScript",
-            "languages": ["JavaScript", "CSS", "HTML"],
-            "topics": ["exif", "heic"],
+            "language": "TypeScript",
+            "languages": ["TypeScript"],
+            "topics": [],
             "stars": 1,
             "forks": 0,
-            "pushed_at": "2026-12-20T05:02:08Z",
-            "homepage": "https://lingmulongtai.github.io/InstaFrame/",
-            "html_url": "https://github.com/lingmulongtai/InstaFrame",
+            "pushed_at": "2026-12-29T21:41:36Z",
+            "homepage": "https://kuas-photography-club.vercel.app",
+            "html_url": "https://github.com/lingmulongtai/KUAS-Photography-Club",
         },
         "cards": [
             {
-                "repo": "Keylume",
-                "theme": "waveform",
-                "headline": ["Reactive MIDI lighting", "and piano", "for Launchkey."],
-                "name": "Keylume",
+                "repo": "InstaFrame",
+                "display_title": "InstaFrame",
+                "summary": desc,
+                "preview": "instaframe.jpg",
+                "name": "InstaFrame",
                 "description": desc,
-                "language": "Rust",
-                "languages": ["Rust"],
-                "topics": ["midi"],
-                "stars": 3,
+                "language": "JavaScript",
+                "stars": 1,
                 "forks": 0,
-                "pushed_at": "2026-12-25T17:12:16Z",
-                "homepage": "",
-                "html_url": "https://github.com/lingmulongtai/Keylume",
-            },
-            {
-                "repo": "OceanFPV",
-                "theme": "stats",
-                "name": "OceanFPV",
-                "description": "ブラウザで遊べるFPVドローン飛行ゲーム。FFTの海・船・島を探索。",
-                "language": "TypeScript",
-                "languages": ["TypeScript"],
-                "topics": [],
-                "stars": 2,
-                "forks": 1,
-                "pushed_at": "2026-11-21T21:31:35Z",
-                "homepage": "https://lingmulongtai.github.io/OceanFPV/",
-                "html_url": "https://github.com/lingmulongtai/OceanFPV",
+                "pushed_at": "2026-12-20T05:02:08Z",
+                "homepage": "https://lingmulongtai.github.io/InstaFrame/",
+                "html_url": "https://github.com/lingmulongtai/InstaFrame",
             },
             {
                 "repo": "Takibi",
-                "theme": "matrix",
-                "matrix_lines": ["TAKIBI", "WEBGL2"],
+                "display_title": "Takibi",
+                "summary": "WebGL2 twilight shore campfire",
+                "preview": "takibi.jpg",
                 "name": "Takibi",
-                "description": "Photorealistic WebGL2 twilight beach campfire.",
+                "description": "WebGL2 twilight shore campfire",
                 "language": "JavaScript",
-                "languages": ["JavaScript"],
-                "topics": [],
                 "stars": 0,
                 "forks": 0,
                 "pushed_at": "2026-12-14T16:32:33Z",
                 "homepage": "https://lingmulongtai.github.io/Takibi/",
                 "html_url": "https://github.com/lingmulongtai/Takibi",
             },
-            {
-                "repo": "AeroGrid-3D",
-                "theme": "orbit",
-                "name": "AeroGrid-3D",
-                "description": "Aviation-focused 3D atlas with live aircraft and orbits.",
-                "language": "TypeScript",
-                "languages": ["TypeScript"],
-                "topics": [],
-                "stars": 0,
-                "forks": 0,
-                "pushed_at": "2026-11-29T09:23:25Z",
-                "homepage": "https://aerogrid-3d-120246363924.us-west1.run.app",
-                "html_url": "https://github.com/lingmulongtai/AeroGrid-3D",
-            },
         ],
         "more": [
             {
                 "repo": "KUAS-reception",
                 "name": "KUAS-reception",
+                "summary": "Offline reception app",
                 "description": "京都先端科学大学のオープンキャンパス向け受付・配席アプリ。",
                 "language": "JavaScript",
                 "stars": 4,
@@ -129,28 +101,21 @@ def sample_projects(desc="Fast <tool> & demo \"app\""):
 
 
 class PortfolioRenderTests(unittest.TestCase):
-    def test_all_svgs_are_valid_xml_and_escape_special_chars(self):
+    def test_all_svgs_are_valid_xml_escape_chars_and_embed_previews(self):
         contrib = json.loads((ROOT / "data" / "contributions.json").read_text(encoding="utf-8"))
         projects = sample_projects()
-        with tempfile.TemporaryDirectory() as tmp:
-            with patch.object(render_portfolio, "write_svg") as mock_write:
-                written = render_portfolio.render_all(projects, contrib)
-                self.assertEqual(len(written), 10)
-                for call in mock_write.call_args_list:
-                    filename, svg = call.args
-                    ET.fromstring(svg)
-                    self.assertIn("prefers-reduced-motion", svg) if filename in (
-                        "hero.svg", "link-banner.svg", "project-featured.svg",
-                        "project-keylume.svg", "project-oceanfpv.svg",
-                        "project-takibi.svg", "project-aerogrid-3d.svg",
-                    ) else None
-                    if filename == "project-featured.svg":
-                        self.assertIn("&lt;tool&gt;", svg)
-                        self.assertIn("&amp;", svg)
-                    if filename == "project-takibi.svg":
-                        # 0 stars should not clutter the pill button with "0"
-                        self.assertNotIn(">0<", svg)
-            self.assertTrue(tmp)
+        with patch.object(render_portfolio, "write_svg") as mock_write:
+            written = render_portfolio.render_all(projects, contrib)
+            self.assertEqual(len(written), 8)
+            for call in mock_write.call_args_list:
+                filename, svg = call.args
+                ET.fromstring(svg)
+                if filename == "project-featured.svg":
+                    self.assertIn("&lt;tool&gt;", svg)
+                    self.assertIn("&amp;", svg)
+                    self.assertIn("data:image/jpeg;base64,", svg)
+                if filename == "project-takibi.svg":
+                    self.assertNotIn("★ 0", svg)
 
     def test_use_repo_link_suppresses_upstream_homepage(self):
         fake_repo = {

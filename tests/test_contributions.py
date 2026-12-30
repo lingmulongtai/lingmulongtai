@@ -85,7 +85,7 @@ class RenderStatsTests(unittest.TestCase):
         self.assertEqual(len(bars), 12)
         self.assertIn("contributions / month (12m)", svg)
         self.assertIn('class="static-num"', svg)
-        self.assertIn('opacity="1" font-size="52"', svg)
+        self.assertIn('opacity="1" font-size="30"', svg)
         self.assertIn("dashed = in progress", svg)
 
 
