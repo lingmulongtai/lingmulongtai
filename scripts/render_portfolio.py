@@ -218,8 +218,8 @@ def format_meta(item, include_host=False):
 
 
 def render_hero(projects, contrib):
-    """Quiet asymmetric editorial masthead with tabular colophon on the right."""
-    w, h = 896, 176
+    """Editorial dark-graphite masthead with monochrome halftone dot-matrix wave on the right."""
+    w, h = 896, 192
     prof = projects["profile"]
     name = prof.get("display_name") or projects["username"]
     handle = projects["username"]
@@ -230,53 +230,79 @@ def render_hero(projects, contrib):
     total_contribs = contrib.get("total_contributions", 0)
     streak = contrib.get("current_streak", {}).get("length", 0)
     repos_n = prof.get("public_repos", 0)
-    active_days = contrib.get("active_days", 0)
-    n_days = len(contrib.get("days") or []) or 365
 
-    style = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
+    style = (
+        ".dw{transform-box:fill-box;transform-origin:center;animation:dotwave 4.2s ease-in-out infinite}"
+        "@keyframes dotwave{0%,100%{opacity:.26;transform:scale(.84)}50%{opacity:.92;transform:scale(1.08)}}"
+        "@media (prefers-reduced-motion:reduce){.dw{animation:none!important;opacity:.72!important;transform:none!important}}"
+    )
 
     parts = [
         svg_open(w, h, style),
         card_shell(w, h, rx=12),
-        # Vertical hairline dividing editorial bio and tabular colophon
-        f'<line x1="608" y1="24" x2="608" y2="{h - 24}" stroke="{HAIRLINE_HEX}" stroke-opacity="{HAIRLINE_OP}"/>',
-        '<g>',
-        # Display name + quiet mono handle
-        f'<text x="28" y="54" fill="{INK}" font-size="32" font-weight="500" letter-spacing="-0.7">{esc(name)}'
-        f'<tspan fill="{MUTED}" font-size="13" font-weight="400" font-family="{MONO}" letter-spacing="0" dx="12">@{esc(handle)}</tspan></text>',
-        # Concrete 2-line bio without buzzwords
-        f'<text x="28" y="88" fill="{SECONDARY}" font-size="14" font-weight="400">'
-        f'Engineering student in Kyoto building interactive 3D web scenes,</text>',
-        f'<text x="28" y="110" fill="{SECONDARY}" font-size="14" font-weight="400">'
-        f'photography and MIDI software, and native tools across mobile and desktop.</text>',
-        # Quiet location + portfolio domain line
-        f'<text x="28" y="146" fill="{MUTED}" font-size="12" font-family="{MONO}">'
-        f'{esc(location)}<tspan dx="10" fill="#3f4552">·</tspan>'
-        f'<tspan dx="10" fill="{INK}">{esc(host)} ↗</tspan></text>',
+        '<defs><clipPath id="heroclip"><rect x="1" y="1" width="894" height="190" rx="11.5"/></clipPath></defs>',
+        '<g clip-path="url(#heroclip)">',
     ]
 
-    # Right-side Swiss tabular colophon (aligned labels left, tabular figures right)
-    colophon = [
-        ("Contributions (1y)", f"{total_contribs:,}"),
-        ("Current streak", f"{streak} days"),
-        ("Active days", f"{active_days} / {n_days}"),
-        ("Public repos", f"{repos_n}"),
-    ]
-    ry = 44
-    for i, (lbl, val) in enumerate(colophon):
-        parts.append(
-            f'<text x="632" y="{ry}" fill="{MUTED}" font-size="12" font-weight="400">{esc(lbl)}</text>'
-            f'<text x="868" y="{ry}" fill="{INK}" font-size="12.5" font-weight="500" font-family="{MONO}" '
-            f'text-anchor="end">{esc(val)}</text>'
-        )
-        if i < len(colophon) - 1:
+    # Monochrome silver/white halftone dot-matrix wave on the right (no neon glow wash)
+    import math
+    cols, rows = 25, 13
+    x0, y0 = 540, 12
+    sx, sy = 14.4, 14.0
+    for r in range(rows):
+        for c in range(cols):
+            cx = x0 + c * sx
+            cy = y0 + r * sy
+            nx = c / (cols - 1)
+            ny = (r / (rows - 1)) * 2 - 1
+            curve = 0.22 * math.sin(nx * 2.5 + ny * 0.95)
+            dist = nx - 0.16 + curve * 0.48 - abs(ny) * 0.15
+            if dist < 0.07:
+                continue
+            rad = min(5.0, 0.75 + (dist ** 1.4) * 5.8)
+            tone = "#ededef" if nx > 0.74 else ("#a1a6b0" if nx > 0.46 else "#5c6270")
+            delay = -((c * 0.15) + (r * 0.10))
             parts.append(
-                f'<line x1="632" y1="{ry + 11}" x2="868" y2="{ry + 11}" '
-                f'stroke="{HAIRLINE_HEX}" stroke-opacity="0.05"/>'
+                f'<circle class="dw" cx="{cx:.1f}" cy="{cy:.1f}" r="{rad:.2f}" '
+                f'fill="{tone}" style="animation-delay:{delay:.2f}s"/>'
             )
-        ry += 32
 
-    parts.append("</g></svg>")
+    parts.append("</g>")
+
+    # Left editorial typography (no status pill badge, calm 500 weight)
+    parts.append(
+        f'<text x="30" y="58" fill="{INK}" font-size="34" font-weight="500" letter-spacing="-0.8">{esc(name)}'
+        f'<tspan fill="{MUTED}" font-size="13" font-weight="400" font-family="{MONO}" letter-spacing="0" dx="12">@{esc(handle)}</tspan></text>'
+    )
+    parts.append(
+        f'<text x="30" y="92" fill="{SECONDARY}" font-size="14" font-weight="400">'
+        f'Engineering student in Kyoto building interactive 3D web scenes,</text>'
+    )
+    parts.append(
+        f'<text x="30" y="114" fill="{SECONDARY}" font-size="14" font-weight="400">'
+        f'photography and MIDI software, and native tools across mobile and desktop.</text>'
+    )
+
+    # Single quiet tabular metadata & link row
+    meta_items = [
+        (f"{total_contribs:,}", " contributions"),
+        (f"{streak}d", " streak"),
+        (f"{repos_n}", " repos"),
+    ]
+    tspans = []
+    for i, (val, lbl) in enumerate(meta_items):
+        dx = ' dx="9"' if i > 0 else ""
+        if i > 0:
+            tspans.append('<tspan fill="#3f4552" dx="9">·</tspan>')
+        tspans.append(f'<tspan fill="{INK}" font-weight="500" font-family="{MONO}"{dx}>{esc(val)}</tspan>')
+        tspans.append(f'<tspan fill="{MUTED}" font-family="{SANS}">{esc(lbl)}</tspan>')
+    tspans.append('<tspan fill="#3f4552" dx="9">·</tspan>')
+    tspans.append(f'<tspan fill="{MUTED}" font-family="{MONO}" dx="9">{esc(location)}</tspan>')
+    tspans.append('<tspan fill="#3f4552" dx="9">·</tspan>')
+    tspans.append(f'<tspan fill="{INK}" font-family="{MONO}" dx="9">{esc(host)} ↗</tspan>')
+    parts.append(f'<text x="30" y="156" font-size="12">{"".join(tspans)}</text>')
+
+    parts.append("</svg>")
     return "".join(parts)
 
 
