@@ -23,45 +23,78 @@ OUT_PATH = os.path.join(ROOT, "data", "projects.json")
 TOKEN = os.environ.get("GITHUB_TOKEN")
 API = "https://api.github.com"
 
-# Curated slots keep each card's visual metaphor matched to the right project,
-# while every displayed number, description, language, and timestamp comes from GitHub.
 FEATURED = {
-    "repo": "InstaFrame",
-    "cta_label": "Visit website",
+    "repo": "KUAS-Photography-Club",
+    "display_title": "KUAS Photography Club",
+    "summary": "Official club website and interactive 3D Kyoto map built with Astro, PLATEAU, and Three.js",
+    "preview": "kuas-photography-club.jpg",
 }
 
 CARDS = [
     {
-        "repo": "Keylume",
-        "theme": "waveform",
-        "headline": [
-            "Reactive MIDI lighting",
-            "and physical-modeling piano",
-            "for Launchkey MK4 61.",
-        ],
-    },
-    {
-        "repo": "OceanFPV",
-        "theme": "stats",
-    },
-    {
-        "repo": "Takibi",
-        "theme": "matrix",
-        "matrix_lines": ["TAKIBI", "WEBGL2"],
+        "repo": "InstaFrame",
+        "display_title": "InstaFrame",
+        "summary": "Browser-local photo and video framing with EXIF captions and HEIC batch export",
+        "preview": "instaframe.jpg",
     },
     {
         "repo": "AeroGrid-3D",
-        "theme": "orbit",
+        "display_title": "AeroGrid-3D",
+        "summary": "Real-time 3D airspace atlas tracking aircraft, satellite orbits, and weather layers",
+        "preview": "aerogrid-3d.jpg",
+    },
+    {
+        "repo": "Keylume",
+        "display_title": "Keylume",
+        "summary": "Launchkey MK4 61 desktop companion for reactive RGB lighting and physical-modeling piano",
+        "preview": "keylume.jpg",
+    },
+    {
+        "repo": "Takibi",
+        "display_title": "Takibi",
+        "summary": "WebGL2 twilight shore campfire with procedural crackling fire and surf audio",
+        "preview": "takibi.jpg",
+    },
+    {
+        "repo": "OceanFPV",
+        "display_title": "OceanFPV",
+        "summary": "Browser FPV drone flight simulator over an FFT ocean with ships and controller input",
+        "preview": "oceanfpv.jpg",
+    },
+    {
+        "repo": "LiquidGlass-Android-Kit",
+        "display_title": "LiquidGlass Android Kit",
+        "summary": "Refractive Liquid Glass UI components and interactive starter kit for Jetpack Compose",
+        "preview": "liquidglass-android-kit.jpg",
     },
 ]
 
 MORE = [
-    {"repo": "KUAS-reception", "use_repo_link": True},
-    {"repo": "GlassCode", "use_repo_link": True},
-    {"repo": "CodexBar-android", "use_repo_link": False},
-    {"repo": "VZone", "use_repo_link": True},
-    {"repo": "KUAS-Photography-Club", "use_repo_link": False},
-    {"repo": "DimToOff-windows", "use_repo_link": True},
+    {
+        "repo": "CodexBar-android",
+        "use_repo_link": False,
+        "summary": "Android dashboard and home-screen widgets for AI service quotas and reset alerts",
+    },
+    {
+        "repo": "GlassCode",
+        "use_repo_link": True,
+        "summary": "Mobile Liquid Glass client for self-hosted T3 Code servers",
+    },
+    {
+        "repo": "KUAS-reception",
+        "use_repo_link": True,
+        "summary": "Offline browser reception, seating assignment, and Excel/PDF export for open campus",
+    },
+    {
+        "repo": "VZone",
+        "use_repo_link": True,
+        "summary": "Native Android 3D physics pachinko simulator with Filament PBR and C++20 NDK",
+    },
+    {
+        "repo": "DimToOff-windows",
+        "use_repo_link": True,
+        "summary": "Windows tray utility that blanks displays at minimum brightness while keeping the PC awake",
+    },
 ]
 
 
