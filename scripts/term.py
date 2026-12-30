@@ -1,8 +1,10 @@
 """
-Shared palette + terminal-window chrome for every SVG on the profile, so the
-contribution graph, the portrait and the stats card read as one set.
+Shared palette + clean dark portfolio card chrome for the activity SVGs
+(contribution graph, stats card, and achievements panel), unified with the
+portfolio cards in render_portfolio.py.
 
-The palette follows the profile photo (blue LED rain) instead of GitHub green.
+The contribution heatmap keeps Ryuta's signature blue/cyan scale instead of
+GitHub green.
 """
 import json
 import os
@@ -15,24 +17,25 @@ USER = os.environ.get("GH_PROFILE_USER", "lingmulongtai")
 PROMPT = "ryuta@github"
 DISPLAY_NAME = "Ryuta"
 
+SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 FONT = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
 
-BG_TOP = "#0f172a"
-BG_BOTTOM = "#0a0f1e"
-FRAME = "#1e293b"
-PANEL = "#0f1a30"
-PANEL_EDGE = "#22304a"
+BG_TOP = "#171b22"
+BG_BOTTOM = "#12161c"
+FRAME = "#272d38"
+PANEL = "#0e1218"
+PANEL_EDGE = "#232a35"
 MUTED = "#8492a6"
-INK = "#e2e8f0"
+INK = "#f3f6fa"
 CYAN = "#38bdf8"
 BLUE = "#3b82f6"
 VIOLET = "#a78bfa"
 GLOW = "#e0f2fe"
 
-# contribution levels 0..4
-LEVELS = ["#1a2338", "#1d3f9a", "#2563eb", "#4f9dff", "#93e0ff"]
+# contribution levels 0..4 (signature blue/cyan palette)
+LEVELS = ["#161d2b", "#1d3f9a", "#2563eb", "#4f9dff", "#93e0ff"]
 
-TITLEBAR_H = 32
+TITLEBAR_H = 44
 
 
 def load_data():
@@ -43,7 +46,7 @@ def load_data():
 def svg_open(w, h, style=""):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:g}" height="{h:g}" '
-        f'viewBox="0 0 {w:g} {h:g}" font-family="{FONT}">'
+        f'viewBox="0 0 {w:g} {h:g}" font-family="{SANS}">'
         + (f"<style>{style}</style>" if style else "")
     )
 
@@ -53,31 +56,25 @@ def bar_height(scale=1.0):
 
 
 def window(w, h, title, right="", scale=1.0):
-    """Rounded dark window with traffic lights and a centered title.
-
-    `scale` enlarges the chrome for cards that are shown at half size in the
-    README, so their title bars stay readable.
-    """
+    """Sleek rounded dark portfolio card matching hero/project cards."""
     bar = bar_height(scale)
-    fs = 13 * scale
+    fs = 14 * scale
+    clean_title = title.lstrip("./").replace(".sh", "").replace("-", " ").title()
+    if title.startswith("http") or " " in title:
+        clean_title = title
     parts = [
         '<defs><linearGradient id="winbg" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0" stop-color="{BG_TOP}"/><stop offset="1" stop-color="{BG_BOTTOM}"/>'
         "</linearGradient></defs>",
-        f'<rect width="{w:g}" height="{h:g}" rx="{12 * scale:g}" fill="url(#winbg)"/>',
-        f'<rect x="0.5" y="0.5" width="{w-1:g}" height="{h-1:g}" rx="{12 * scale:g}" fill="none" stroke="{FRAME}"/>',
-        f'<line x1="0" y1="{bar}" x2="{w:g}" y2="{bar}" stroke="{FRAME}"/>',
+        f'<rect x="0.5" y="0.5" width="{w - 1:g}" height="{h - 1:g}" rx="14" fill="url(#winbg)" stroke="{FRAME}"/>',
+        f'<line x1="20" y1="{bar}" x2="{w - 20:g}" y2="{bar}" stroke="#202631"/>',
+        f'<text x="22" y="{bar / 2 + fs * 0.36:g}" fill="{INK}" font-size="{fs:g}" font-weight="700">'
+        f'{clean_title}</text>',
     ]
-    for i, dot in enumerate(["#ff5f56", "#ffbd2e", "#27c93f"]):
-        parts.append(f'<circle cx="{(20 + i * 17) * scale:g}" cy="{bar / 2:g}" r="{5.5 * scale:g}" fill="{dot}"/>')
-    parts.append(
-        f'<text x="{w / 2:g}" y="{bar / 2 + fs * 0.35:g}" fill="{MUTED}" font-size="{fs:g}" '
-        f'text-anchor="middle">{PROMPT}:~$ {title}</text>'
-    )
     if right:
         parts.append(
-            f'<text x="{w - 18 * scale:g}" y="{bar / 2 + fs * 0.35:g}" fill="{MUTED}" font-size="{fs * 0.9:g}" '
-            f'text-anchor="end" opacity="0.75">{right}</text>'
+            f'<text x="{w - 22:g}" y="{bar / 2 + fs * 0.34:g}" fill="{MUTED}" font-size="{11.5 * scale:g}" '
+            f'text-anchor="end" font-family="{FONT}">{right}</text>'
         )
     return "".join(parts)
 

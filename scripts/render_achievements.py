@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Render the achievements panel: publicly shown GitHub badges and their available
-progress, badges not shown publicly, and local achievements computed from
-data/contributions.json.
+Render the achievements panel in the unified dark portfolio card style:
+publicly shown GitHub badges and their available progress, badges not shown
+publicly, and local milestones computed from data/contributions.json.
 
 Reads data/achievements.json (fetch_achievements.py) and data/contributions.json.
 
@@ -14,20 +14,19 @@ import json
 import math
 import os
 
-from term import (BLUE, CYAN, INK, MUTED, PANEL, PANEL_EDGE, ROOT, TITLEBAR_H, load_data,
+from term import (BLUE, CYAN, FONT, INK, MUTED, PANEL, PANEL_EDGE, ROOT, TITLEBAR_H, load_data,
                   svg_open, window, write_svg)
 
-W = 920
+W = 896
 PAD = 22
 GAP = 14
 COLS = 4
 CARD_W = (W - 2 * PAD - (COLS - 1) * GAP) / COLS
-CARD_H = 144
-LABEL_H = 30
-MEDAL_R = 22
-TEXT_CHARS = 25  # what fits on one card line at the progress font size
+CARD_H = 140
+LABEL_H = 26
+MEDAL_R = 21
+TEXT_CHARS = 25
 
-# tier index -> (label, light, dark)
 TIER_STYLE = {
     1: ("UNLOCKED", "#7dd3fc", "#2563eb"),
     2: ("BRONZE x2", "#f6c08e", "#b4642a"),
@@ -63,7 +62,6 @@ ICONS = {
     "unknown": '<text x="12" y="17.5" font-size="15" font-weight="700" text-anchor="middle">?</text>',
 }
 
-# slug -> (name, icon, unit, hint shown while a single-tier badge is locked)
 GITHUB = {
     "pull-shark": ("Pull Shark", "fin", "merged PRs", None),
     "starstruck": ("Starstruck", "star", "★", None),
@@ -86,8 +84,7 @@ def tier_of(value, tiers):
 
 
 def progress(tier, value, tiers, unit):
-    """(bar ratio 0..1, progress text) toward the next tier."""
-    if not tiers:  # single-tier badge
+    if not tiers:
         return (1.0, "unlocked") if tier else (0.0, None)
     if tier >= len(tiers):
         shown = f"{value:,}" if value is not None else f"{tiers[-1]:,}+"
@@ -98,7 +95,6 @@ def progress(tier, value, tiers, unit):
             return 0.0, f"? / {nxt:,} {unit}"
         floor = tiers[tier - 1]
         return floor / nxt, f"{floor:,}+ / {nxt:,} {unit}"
-    # a count past the threshold stays as-is: GitHub awards tiers on its own schedule
     return min(1.0, value / nxt), f"{value:,} / {nxt:,} {unit}"
 
 
@@ -106,7 +102,6 @@ def clip(text):
     return text if len(text) <= TEXT_CHARS else text[:TEXT_CHARS - 1] + "…"
 
 
-# ---- assemble the card list --------------------------------------------------
 contrib = load_data()
 with open(os.path.join(ROOT, "data", "achievements.json"), encoding="utf-8") as f:
     ach = json.load(f)
@@ -118,7 +113,7 @@ for slug, state in (ach["badges"].items() if available else []):
     tiers = TIERS.get(slug, [])
     value, tier = state.get("value"), state.get("tier", 0)
     if value is not None and tiers and tier and value < tiers[min(tier, len(tiers)) - 1]:
-        value = None  # API sees less than the badge proves (e.g. private repos): show "16+"
+        value = None
     if slug == "starstruck" and state.get("repo"):
         unit = f"★ {state['repo']}"
     ratio, text = progress(tier, value, tiers, unit)
@@ -126,7 +121,7 @@ for slug, state in (ach["badges"].items() if available else []):
         ratio, text = 0.0, "not shown publicly"
     github_cards.append({"name": name, "icon": icon, "tier": min(tier, 4), "ratio": ratio,
                          "text": text or hint or "", "group": "github", "max_tier": len(tiers) or 1})
-for slug, (name, icon, unit, hint) in GITHUB.items():  # catalog badges missing from the data file
+for slug, (name, icon, unit, hint) in GITHUB.items():
     if available and slug not in ach["badges"]:
         github_cards.append({"name": name, "icon": icon, "tier": 0, "ratio": 0.0,
                              "text": "not shown publicly", "group": "github",
@@ -148,14 +143,12 @@ for name, icon, value, tiers, unit in local_defs:
     local_cards.append({"name": name, "icon": icon, "tier": tier, "ratio": ratio, "text": text,
                         "group": "local", "max_tier": len(tiers), "value": value, "tiers": tiers, "unit": unit})
 
-# closest next tier across everything with a number behind it
 candidates = [c for c in earned_github + local_cards if 0 < c["ratio"] < 1]
 closest = max(candidates, key=lambda c: c["ratio"], default=None)
 gh_unlocked = len(earned_github)
 local_unlocked = sum(1 for c in local_cards if c["tier"])
 
-# ---- layout ------------------------------------------------------------------
-SUMMARY_H = 62 if (available and unshown_github) else 40
+SUMMARY_H = 58 if (available and unshown_github) else 38
 gh_rows = math.ceil(len(earned_github) / COLS) if available else 0
 local_rows = math.ceil(len(local_cards) / COLS)
 top = TITLEBAR_H + 16
@@ -165,7 +158,7 @@ if available:
     local_label = summary_y + SUMMARY_H + 16
 else:
     summary_y = gh_top
-    local_label = gh_top + 56
+    local_label = gh_top + 52
 local_top = local_label + LABEL_H
 H = local_top + local_rows * (CARD_H + GAP) - GAP + PAD
 
@@ -175,23 +168,18 @@ def slot_xy(i, y0):
 
 
 style = (
-    ".t{animation:in .5s ease-out both}"
-    "@keyframes in{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}"
-    ".bar{transform-box:fill-box;transform-origin:left;animation:fill 1s ease-out both}"
-    "@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}"
     ".glow{animation:pulse 3.2s ease-in-out infinite}"
-    "@keyframes pulse{0%,100%{opacity:.25}50%{opacity:.6}}"
-    ".sh{animation:shine 6s ease-in-out infinite}"
+    "@keyframes pulse{0%,100%{opacity:.22}50%{opacity:.52}}"
+    ".sh{animation:shine 6.4s ease-in-out infinite}"
     "@keyframes shine{0%{transform:translateX(-56px)}22%,100%{transform:translateX(56px)}}"
-    "@media (prefers-reduced-motion:reduce){.t,.bar{opacity:1!important;transform:none!important;animation:none!important}"
-    ".glow,.sh{animation:none}}"
+    "@media (prefers-reduced-motion:reduce){.glow,.sh{animation:none!important}}"
 )
 earned_at = ach.get("earned_at", ach.get("generated_at"))
 updated = datetime.date.fromisoformat(earned_at[:10]) if available and earned_at else None
 status = f"updated {updated:%b} {updated.day}" if updated else "GitHub data unavailable"
 parts = [
     svg_open(W, H, style),
-    window(W, H, "./achievements.sh", right=status),
+    window(W, H, "Achievements", right=status),
     '<defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>',
 ]
 for k, (_, light, dark) in TIER_STYLE.items():
@@ -204,30 +192,30 @@ def medal(i, cx, cy, card):
     out = []
     k = card["tier"]
     icon = ICONS[card["icon"]]
-    s = 1.15
+    s = 1.12
     place = f'transform="translate({cx - 12 * s:.1f} {cy - 12 * s:.1f}) scale({s})"'
     if k:
-        out.append(f'<circle class="glow" style="animation-delay:{i * 0.4 % 3.2:.1f}s" cx="{cx:.1f}" cy="{cy}" '
+        out.append(f'<circle class="glow" style="animation-delay:{-(i * 0.4 % 3.2):.1f}s" cx="{cx:.1f}" cy="{cy}" '
                    f'r="{MEDAL_R + 4}" fill="{TIER_STYLE[k][2]}" filter="url(#blur)"/>')
         out.append(f'<circle cx="{cx:.1f}" cy="{cy}" r="{MEDAL_R}" fill="url(#t{k})"/>')
         out.append(f'<circle cx="{cx:.1f}" cy="{cy}" r="{MEDAL_R - 3}" fill="none" stroke="#ffffff" stroke-opacity=".35"/>')
         out.append(f'<g {place} fill="#0b1020" color="#0b1020">{icon}</g>')
         out.append(f'<clipPath id="m{i}"><circle cx="{cx:.1f}" cy="{cy}" r="{MEDAL_R}"/></clipPath>'
                    f'<g clip-path="url(#m{i})"><g transform="rotate(25 {cx:.1f} {cy})">'
-                   f'<rect class="sh" style="animation-delay:{1.5 + i * 0.45:.2f}s" x="{cx - 6:.1f}" '
-                   f'y="{cy - 40}" width="12" height="80" fill="#ffffff" opacity=".45"/></g></g>')
+                   f'<rect class="sh" style="animation-delay:{-(i * 0.45):.2f}s" x="{cx - 6:.1f}" '
+                   f'y="{cy - 40}" width="12" height="80" fill="#ffffff" opacity=".4"/></g></g>')
     else:
-        out.append(f'<circle cx="{cx:.1f}" cy="{cy}" r="{MEDAL_R}" fill="#111a2e" stroke="#2a3a55" stroke-dasharray="3 3"/>')
+        out.append(f'<circle cx="{cx:.1f}" cy="{cy}" r="{MEDAL_R}" fill="#121822" stroke="#2a3548" stroke-dasharray="3 3"/>')
         out.append(f'<g {place} fill="{LOCKED}" color="{LOCKED}" opacity=".8">{icon}</g>')
         if card["group"] != "github":
-            lx, ly = cx + 16, cy + 15
-            out.append(f'<circle cx="{lx:.1f}" cy="{ly}" r="8.5" fill="#0b1020" stroke="#2a3a55"/>'
-                       f'<rect x="{lx - 3.6:.1f}" y="{ly - 1}" width="7.2" height="5.6" rx="1" fill="#8492a6"/>'
-                       f'<path d="M{lx - 2.3:.1f} {ly - 1}v-1.6a2.3 2.3 0 0 1 4.6 0v1.6" fill="none" stroke="#8492a6" stroke-width="1.3"/>')
+            lx, ly = cx + 15, cy + 14
+            out.append(f'<circle cx="{lx:.1f}" cy="{ly}" r="8" fill="#0d1117" stroke="#2a3548"/>'
+                       f'<rect x="{lx - 3.5:.1f}" y="{ly - 1}" width="7" height="5.4" rx="1" fill="#8492a6"/>'
+                       f'<path d="M{lx - 2.2:.1f} {ly - 1}v-1.6a2.2 2.2 0 0 1 4.4 0v1.6" fill="none" stroke="#8492a6" stroke-width="1.3"/>')
     return "".join(out)
 
 
-def card_svg(i, x, y, card, delay):
+def card_svg(i, x, y, card):
     k = card["tier"]
     edge = f'stroke="{TIER_STYLE[k][1]}" stroke-opacity=".35"' if k else f'stroke="{PANEL_EDGE}"'
     label, color = (TIER_STYLE[k][0], TIER_STYLE[k][1]) if k else (
@@ -238,29 +226,28 @@ def card_svg(i, x, y, card, delay):
     bar_w = CARD_W - 32
     fill = f"url(#t{k})" if k else BLUE
     out = [
-        f'<g class="t" style="animation-delay:{delay:.2f}s">',
-        f'<rect x="{x:.1f}" y="{y}" width="{CARD_W:.1f}" height="{CARD_H}" rx="10" fill="{PANEL}" {edge}/>',
-        medal(i, x + 38, y + 40, card),
-        f'<text x="{x + 72:.1f}" y="{y + 36}" fill="{color}" font-size="11.5" font-weight="700" letter-spacing="1">{label}</text>',
-        f'<text x="{x + 72:.1f}" y="{y + 54}" fill="{MUTED}" font-size="11">{sub}</text>',
-        f'<text x="{x + 16:.1f}" y="{y + 88}" fill="{INK if k else MUTED}" font-size="14" font-weight="700">{html.escape(card["name"])}</text>',
-        f'<rect x="{x + 16:.1f}" y="{y + 99}" width="{bar_w:.1f}" height="6" rx="3" fill="#1a2338"/>',
+        '<g>',
+        f'<rect x="{x:.1f}" y="{y}" width="{CARD_W:.1f}" height="{CARD_H}" rx="11" fill="{PANEL}" {edge}/>',
+        medal(i, x + 36, y + 38, card),
+        f'<text x="{x + 68:.1f}" y="{y + 34}" fill="{color}" font-size="11" font-weight="700" letter-spacing="0.8">{label}</text>',
+        f'<text x="{x + 68:.1f}" y="{y + 51}" fill="{MUTED}" font-size="11">{sub}</text>',
+        f'<text x="{x + 16:.1f}" y="{y + 85}" fill="{INK if k else MUTED}" font-size="14" font-weight="700">{html.escape(card["name"])}</text>',
+        f'<rect x="{x + 16:.1f}" y="{y + 97}" width="{bar_w:.1f}" height="6" rx="3" fill="#18202f"/>',
     ]
     if card["ratio"] > 0:
-        out.append(f'<rect class="bar" style="animation-delay:{delay + 0.35:.2f}s" x="{x + 16:.1f}" y="{y + 99}" '
+        out.append(f'<rect x="{x + 16:.1f}" y="{y + 97}" '
                    f'width="{max(6, bar_w * card["ratio"]):.1f}" height="6" rx="3" fill="{fill}" '
                    f'opacity="{1 if k else .7}"/>')
-    out.append(f'<text x="{x + 16:.1f}" y="{y + 127}" fill="{MUTED}" font-size="11.5">{html.escape(clip(card["text"]))}</text>')
+    out.append(f'<text x="{x + 16:.1f}" y="{y + 123}" fill="{MUTED}" font-size="11" font-family="{FONT}">{html.escape(clip(card["text"]))}</text>')
     out.append("</g>")
     return "".join(out)
 
 
-def summary_bar_svg(y, delay):
+def summary_bar_svg(y):
     bar_w = W - 2 * PAD
     out = [
-        f'<g class="t" style="animation-delay:{delay:.2f}s">',
-        f'<rect x="{PAD}" y="{y}" width="{bar_w}" height="{SUMMARY_H}" rx="10" fill="{PANEL}" stroke="{PANEL_EDGE}"/>',
-        f'<text x="{PAD + 16}" y="{y + 25}" fill="{MUTED}" font-size="12.5">$ progress  '
+        f'<rect x="{PAD}" y="{y}" width="{bar_w}" height="{SUMMARY_H}" rx="11" fill="{PANEL}" stroke="{PANEL_EDGE}"/>',
+        f'<text x="{PAD + 16}" y="{y + 24}" fill="{MUTED}" font-size="12" font-family="{FONT}">progress  '
         f'<tspan fill="{CYAN}" font-weight="700">{gh_unlocked}/{len(github_cards)}</tspan> public  ·  '
         f'<tspan fill="{INK}" font-weight="700">{local_unlocked}/{len(local_cards)}</tspan> local</text>',
     ]
@@ -268,34 +255,33 @@ def summary_bar_svg(y, delay):
         nxt = TIER_STYLE.get(closest["tier"] + 1, ("",))[0].split(" ")[-1] if closest["tier"] else "unlock"
         nxt_label = f'{closest["name"]} {nxt} ({closest["text"]})'
         out.append(
-            f'<text x="{W - PAD - 16}" y="{y + 25}" fill="{MUTED}" font-size="12" text-anchor="end">'
+            f'<text x="{W - PAD - 16}" y="{y + 24}" fill="{MUTED}" font-size="11.5" text-anchor="end">'
             f'next → <tspan fill="{INK}">{html.escape(nxt_label)}</tspan></text>'
         )
     if unshown_github:
         names = " · ".join(c["name"] for c in unshown_github)
         out.append(
-            f'<text x="{PAD + 16}" y="{y + 47}" fill="{MUTED}" font-size="11.5" opacity="0.85">'
+            f'<text x="{PAD + 16}" y="{y + 44}" fill="{MUTED}" font-size="11" opacity="0.88">'
             f'not shown publicly: {html.escape(names)}</text>'
         )
-    out.append("</g>")
     return "".join(out)
 
 
-parts.append(f'<text x="{PAD}" y="{top + 18}" fill="{MUTED}" font-size="13">$ gh achievements --progress</text>')
+parts.append(f'<text x="{PAD}" y="{top + 15}" fill="{MUTED}" font-size="12" font-weight="600">GitHub badges</text>')
 for i, card in enumerate(earned_github):
     x, y = slot_xy(i, gh_top)
-    parts.append(card_svg(i, x, y, card, i * 0.08))
+    parts.append(card_svg(i, x, y, card))
 if available:
-    parts.append(summary_bar_svg(summary_y, len(earned_github) * 0.08))
+    parts.append(summary_bar_svg(summary_y))
 else:
-    parts.append(f'<text x="{PAD}" y="{gh_top + 32}" fill="{MUTED}" font-size="14">'
+    parts.append(f'<text x="{PAD}" y="{gh_top + 30}" fill="{MUTED}" font-size="13.5">'
                  'GitHub achievements unavailable; retrying on the next update.</text>')
 
-parts.append(f'<text x="{PAD}" y="{local_label + 18}" fill="{MUTED}" font-size="13">$ ./local-achievements</text>')
+parts.append(f'<text x="{PAD}" y="{local_label + 15}" fill="{MUTED}" font-size="12" font-weight="600">Local milestones</text>')
 for j, card in enumerate(local_cards):
     x, y = slot_xy(j, local_top)
     i = len(earned_github) + 1 + j
-    parts.append(card_svg(i, x, y, card, i * 0.08))
+    parts.append(card_svg(i, x, y, card))
 
 parts.append("</svg>")
 write_svg("achievements.svg", "".join(parts))
