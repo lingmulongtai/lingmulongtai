@@ -1,10 +1,7 @@
 """
-Shared palette + clean dark portfolio card chrome for the activity SVGs
-(contribution graph, stats card, and achievements panel), unified with the
-portfolio cards in render_portfolio.py.
-
-The contribution heatmap keeps Ryuta's signature blue/cyan scale instead of
-GitHub green.
+Shared palette + quiet editorial dark graphite card chrome for the activity
+SVGs (contribution graph, stats card, and achievements panel), unified with
+render_portfolio.py.
 """
 import json
 import os
@@ -17,23 +14,23 @@ USER = os.environ.get("GH_PROFILE_USER", "lingmulongtai")
 PROMPT = "ryuta@github"
 DISPLAY_NAME = "Ryuta"
 
-SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
-FONT = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+SANS = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', sans-serif"
+FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
 
-BG_TOP = "#171b22"
-BG_BOTTOM = "#12161c"
-FRAME = "#272d38"
-PANEL = "#0e1218"
-PANEL_EDGE = "#232a35"
+BG_TOP = "#121418"
+BG_BOTTOM = "#121418"
+FRAME = "#242830"
+PANEL = "#16191f"
+PANEL_EDGE = "#232730"
 MUTED = "#8492a6"
-INK = "#f3f6fa"
-CYAN = "#38bdf8"
-BLUE = "#3b82f6"
-VIOLET = "#a78bfa"
-GLOW = "#e0f2fe"
+INK = "#ededef"
+CYAN = "#68b1ff"
+BLUE = "#3872b3"
+VIOLET = "#ededef"
+GLOW = "#bae6fd"
 
-# contribution levels 0..4 (signature blue/cyan palette)
-LEVELS = ["#161d2b", "#1d3f9a", "#2563eb", "#4f9dff", "#93e0ff"]
+# Restrained slate-to-sky contribution ramp
+LEVELS = ["#191c23", "#1c3150", "#254b7c", "#3872b3", "#68b1ff"]
 
 TITLEBAR_H = 44
 
@@ -56,24 +53,22 @@ def bar_height(scale=1.0):
 
 
 def window(w, h, title, right="", scale=1.0):
-    """Sleek rounded dark portfolio card matching hero/project cards."""
+    """Flat matte dark graphite card with an 8% white hairline border."""
     bar = bar_height(scale)
-    fs = 14 * scale
-    clean_title = title.lstrip("./").replace(".sh", "").replace("-", " ").title()
+    fs = 13.5 * scale
+    clean_title = title.lstrip("./").replace(".sh", "").replace("-", " ").capitalize()
     if title.startswith("http") or " " in title:
         clean_title = title
     parts = [
-        '<defs><linearGradient id="winbg" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0" stop-color="{BG_TOP}"/><stop offset="1" stop-color="{BG_BOTTOM}"/>'
-        "</linearGradient></defs>",
-        f'<rect x="0.5" y="0.5" width="{w - 1:g}" height="{h - 1:g}" rx="14" fill="url(#winbg)" stroke="{FRAME}"/>',
-        f'<line x1="20" y1="{bar}" x2="{w - 20:g}" y2="{bar}" stroke="#202631"/>',
-        f'<text x="22" y="{bar / 2 + fs * 0.36:g}" fill="{INK}" font-size="{fs:g}" font-weight="700">'
+        f'<rect x="0.5" y="0.5" width="{w - 1:g}" height="{h - 1:g}" rx="12" '
+        f'fill="{BG_TOP}" stroke="#ffffff" stroke-opacity="0.08"/>',
+        f'<line x1="20" y1="{bar}" x2="{w - 20:g}" y2="{bar}" stroke="#ffffff" stroke-opacity="0.06"/>',
+        f'<text x="22" y="{bar / 2 + fs * 0.36:g}" fill="{INK}" font-size="{fs:g}" font-weight="500">'
         f'{clean_title}</text>',
     ]
     if right:
         parts.append(
-            f'<text x="{w - 22:g}" y="{bar / 2 + fs * 0.34:g}" fill="{MUTED}" font-size="{11.5 * scale:g}" '
+            f'<text x="{w - 22:g}" y="{bar / 2 + fs * 0.34:g}" fill="#6b7280" font-size="{11.5 * scale:g}" '
             f'text-anchor="end" font-family="{FONT}">{right}</text>'
         )
     return "".join(parts)

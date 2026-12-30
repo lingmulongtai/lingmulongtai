@@ -1,28 +1,28 @@
 #!/usr/bin/env python3
 """
-Render the full-width activity stats card from data/contributions.json:
-six clean tiles (3x2) over a 12-month bar chart, styled to match the
-portfolio README cards.
-
-Every figure and bar is immediately visible at t=0s so screenshots, slow
-viewers, and prefers-reduced-motion environments never show empty boxes.
+Render the activity stats card from data/contributions.json in a restrained,
+editorial Swiss layout: hairline-divided tabular figures above a neutral-ramp
+12-month bar chart with a single accent on the current/peak month.
 
     python scripts/render_stats.py
 """
 import datetime
 import html
 
-from term import (BLUE, CYAN, FONT, INK, MUTED, PANEL, PANEL_EDGE, TITLEBAR_H, VIOLET,
-                  load_data, svg_open, window, write_svg)
+from term import CYAN, FONT, INK, TITLEBAR_H, load_data, svg_open, window, write_svg
 
-W, H = 896, 514
+W, H = 896, 404
 PAD = 22
-GAP = 14
 COLS, ROWS = 3, 2
-TILE_W = (W - 2 * PAD - (COLS - 1) * GAP) / COLS
-TILE_H = 122
-TILES_TOP = TITLEBAR_H + 18
-CHART_TOP = TILES_TOP + ROWS * TILE_H + (ROWS - 1) * GAP + 16
+CELL_W = (W - 2 * PAD) / COLS
+CELL_H = 88
+TILES_TOP = TITLEBAR_H + 8
+CHART_TOP = TILES_TOP + ROWS * CELL_H + 14
+
+LABEL = "#6b7280"
+SECONDARY = "#9ea4b0"
+BAR_NEUTRAL = "#262c38"
+BAR_PEAK = "#496180"
 
 
 def short(d):
@@ -46,72 +46,89 @@ def render(data):
     latest_is_partial = (last_day + datetime.timedelta(days=1)).month == last_day.month
 
     tiles = [
-        ("contributions", f'{data["total_contributions"]:,}', "", "in the last year", CYAN),
-        ("best day", f'{best["count"]:,}', "", short(best["date"]), INK),
-        ("longest streak", f'{lng["length"]:,}', " days", span(lng), INK),
-        ("current streak", f'{cur["length"]:,}', " days", span(cur), INK),
-        ("active days", f'{data["active_days"]:,}', f" / {n_days}", f'{data["active_days"] / n_days:.0%} of the year', INK),
-        ("busiest weekday", wd["name"], "", f'avg {wd["avg"]:g} / day', VIOLET),
+        ("Contributions", f'{data["total_contributions"]:,}', "", "in the last year", INK),
+        ("Best day", f'{best["count"]:,}', "", short(best["date"]), INK),
+        ("Longest streak", f'{lng["length"]:,}', " days", span(lng), INK),
+        ("Current streak", f'{cur["length"]:,}', " days", span(cur), INK),
+        ("Active days", f'{data["active_days"]:,}', f" / {n_days}", f'{data["active_days"] / n_days:.0%} of the year', INK),
+        ("Busiest weekday", wd["name"], "", f'avg {wd["avg"]:g} / day', INK),
     ]
 
     style = (
-        ".b{transform-box:fill-box;transform-origin:bottom;animation:breathe 4.4s ease-in-out infinite}"
-        "@keyframes breathe{0%,100%{opacity:.92}50%{opacity:1}}"
         ".static-num{display:inline}"
         "@media (prefers-reduced-motion:reduce){.b{animation:none!important;opacity:1!important}}"
     )
     parts = [
         svg_open(W, H, style),
-        window(W, H, "Activity stats", right=updated),
-        '<defs><linearGradient id="peak" x1="0" y1="1" x2="0" y2="0">'
-        f'<stop offset="0" stop-color="{BLUE}"/><stop offset="1" stop-color="{CYAN}"/></linearGradient></defs>',
+        window(W, H, "Activity overview", right=updated),
     ]
 
-    for i, (label, value, suffix, caption, color) in enumerate(tiles):
-        x = PAD + (i % COLS) * (TILE_W + GAP)
-        y = TILES_TOP + (i // COLS) * (TILE_H + GAP)
-        parts.append(f'<rect x="{x:.1f}" y="{y}" width="{TILE_W:.1f}" height="{TILE_H}" rx="11" fill="{PANEL}" stroke="{PANEL_EDGE}"/>')
-        parts.append(f'<text x="{x + 18:.1f}" y="{y + 28}" fill="{MUTED}" font-size="12" font-weight="600">{html.escape(label)}</text>')
+    # Hairline dividers instead of nested dark boxes inside a card
+    parts.append(
+        f'<line x1="{PAD}" y1="{TILES_TOP + CELL_H}" x2="{W - PAD}" y2="{TILES_TOP + CELL_H}" '
+        f'stroke="#ffffff" stroke-opacity="0.06"/>'
+    )
+    for c in (1, 2):
+        vx = PAD + c * CELL_W
         parts.append(
-            f'<text class="static-num" x="{x + 18:.1f}" y="{y + 82}" opacity="1" font-size="52" font-weight="700" '
-            f'fill="{color}" font-family="{FONT}" letter-spacing="-1.5">'
-            f'{html.escape(value)}<tspan font-size="16" font-weight="400" fill="{MUTED}" letter-spacing="0">{html.escape(suffix)}</tspan></text>'
+            f'<line x1="{vx:.1f}" y1="{TILES_TOP + 8}" x2="{vx:.1f}" y2="{TILES_TOP + ROWS * CELL_H - 8}" '
+            f'stroke="#ffffff" stroke-opacity="0.06"/>'
         )
-        parts.append(f'<text x="{x + 18:.1f}" y="{y + 106}" fill="{MUTED}" font-size="11.5">{html.escape(caption)}</text>')
 
+    for i, (label, value, suffix, caption, color) in enumerate(tiles):
+        x = PAD + (i % COLS) * CELL_W + (0 if i % COLS == 0 else 20)
+        y = TILES_TOP + (i // COLS) * CELL_H
+        parts.append(f'<text x="{x:.1f}" y="{y + 24}" fill="{LABEL}" font-size="12" font-weight="400">{html.escape(label)}</text>')
+        parts.append(
+            f'<text class="static-num" x="{x:.1f}" y="{y + 58}" opacity="1" font-size="30" font-weight="500" '
+            f'fill="{color}" font-family="{FONT}" letter-spacing="-0.6">'
+            f'{html.escape(value)}<tspan font-size="13" font-weight="400" fill="{LABEL}" letter-spacing="0">{html.escape(suffix)}</tspan></text>'
+        )
+        parts.append(f'<text x="{x:.1f}" y="{y + 76}" fill="{LABEL}" font-size="11.5">{html.escape(caption)}</text>')
+
+    # 12-month bar chart on quiet neutral ramp, with accent only on the active/current month
     monthly = data["monthly"][-12:]
-    cx, cw, ch = PAD, W - 2 * PAD, H - PAD - CHART_TOP
-    parts.append(f'<rect x="{cx}" y="{CHART_TOP}" width="{cw}" height="{ch}" rx="11" fill="{PANEL}" stroke="{PANEL_EDGE}"/>')
-    parts.append(f'<text x="{cx + 18}" y="{CHART_TOP + 28}" fill="{MUTED}" font-size="12.5" font-weight="600">contributions / month (12m)</text>')
+    cx, cw, ch = PAD, W - 2 * PAD, H - 18 - CHART_TOP
+    parts.append(
+        f'<line x1="{PAD}" y1="{CHART_TOP}" x2="{W - PAD}" y2="{CHART_TOP}" stroke="#ffffff" stroke-opacity="0.06"/>'
+        f'<text x="{cx}" y="{CHART_TOP + 24}" fill="{LABEL}" font-size="12" font-weight="400">contributions / month (12m)</text>'
+    )
     if latest_is_partial:
         parts.append(
-            f'<text x="{cx + cw - 18}" y="{CHART_TOP + 28}" fill="{MUTED}" font-size="11.5" '
-            f'text-anchor="end" opacity="0.85">dashed = in progress</text>'
+            f'<text x="{cx + cw}" y="{CHART_TOP + 24}" fill="{LABEL}" font-size="11" '
+            f'text-anchor="end">dashed = in progress</text>'
         )
 
-    plot_top, plot_bot = CHART_TOP + 54, CHART_TOP + ch - 30
-    plot_l, plot_r = cx + 22, cx + cw - 22
+    plot_top, plot_bot = CHART_TOP + 48, CHART_TOP + ch - 22
+    plot_l, plot_r = cx + 8, cx + cw - 8
     slot = (plot_r - plot_l) / len(monthly)
-    bar_w = slot * 0.56
+    bar_w = slot * 0.54
     peak = max(m["total"] for m in monthly) or 1
     for i, m in enumerate(monthly):
-        bh = max(4, (plot_bot - plot_top) * m["total"] / peak)
+        bh = max(3, (plot_bot - plot_top) * m["total"] / peak)
         bx = plot_l + i * slot + (slot - bar_w) / 2
         mid = bx + bar_w / 2
         is_partial = latest_is_partial and i == len(monthly) - 1
-        fill = "url(#peak)" if m["total"] == peak else BLUE
-        extra = f' fill-opacity="0.7" stroke="{CYAN}" stroke-width="1.4" stroke-dasharray="4 3"' if is_partial else ""
+        if is_partial:
+            fill = CYAN
+            extra = f' fill-opacity="0.28" stroke="{CYAN}" stroke-width="1.2" stroke-dasharray="3 3"'
+        elif m["total"] == peak:
+            fill = BAR_PEAK
+            extra = ""
+        else:
+            fill = BAR_NEUTRAL
+            extra = ""
         parts.append(
-            f'<rect class="b" x="{bx:.1f}" y="{plot_bot - bh:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" rx="4" '
-            f'fill="{fill}"{extra} style="animation-delay:{-(i * 0.3):.2f}s"/>'
+            f'<rect class="b" x="{bx:.1f}" y="{plot_bot - bh:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" rx="3" '
+            f'fill="{fill}"{extra}/>'
         )
         parts.append(
-            f'<text x="{mid:.1f}" y="{plot_bot - bh - 7:.1f}" fill="{INK if m["total"] == peak else MUTED}" '
-            f'font-size="11" font-family="{FONT}" text-anchor="middle">{compact(m["total"])}</text>'
+            f'<text x="{mid:.1f}" y="{plot_bot - bh - 6:.1f}" fill="{SECONDARY if m["total"] == peak or is_partial else LABEL}" '
+            f'font-size="10.5" font-family="{FONT}" text-anchor="middle">{compact(m["total"])}</text>'
         )
         month = datetime.date.fromisoformat(m["month"] + "-01").strftime("%b")
         parts.append(
-            f'<text x="{mid:.1f}" y="{plot_bot + 19}" fill="{INK if is_partial else MUTED}" '
+            f'<text x="{mid:.1f}" y="{plot_bot + 17}" fill="{INK if is_partial else LABEL}" '
             f'font-size="11" text-anchor="middle">{month}</text>'
         )
 
