@@ -1,0 +1,246 @@
+{
+ "username": "lingmulongtai",
+ "generated_at": "2026-12-30T06:45:17Z",
+ "profile": {
+  "login": "lingmulongtai",
+  "display_name": "Ryuta",
+  "bio": "Studying Engineering in Japan",
+  "location": "Kyoto, Japan",
+  "blog": "https://my-github-portfolio-ten.vercel.app/",
+  "followers": 13,
+  "public_repos": 50,
+  "x_url": "https://x.com/lingmu_dev"
+ },
+ "total_stars": 30,
+ "featured": {
+  "repo": "InstaFrame",
+  "cta_label": "Visit website",
+  "name": "InstaFrame",
+  "description": "Browser-based photo and video framing with EXIF captions, batch export, HEIC support, and local media processing.",
+  "language": "JavaScript",
+  "languages": [
+   "JavaScript",
+   "CSS",
+   "HTML"
+  ],
+  "topics": [
+   "exif",
+   "github-pages",
+   "heic",
+   "image-processing"
+  ],
+  "stars": 1,
+  "forks": 0,
+  "pushed_at": "2026-12-20T05:02:08Z",
+  "homepage": "https://lingmulongtai.github.io/InstaFrame/",
+  "html_url": "https://github.com/lingmulongtai/InstaFrame"
+ },
+ "cards": [
+  {
+   "repo": "Keylume",
+   "theme": "waveform",
+   "headline": [
+    "Reactive MIDI lighting",
+    "and physical-modeling piano",
+    "for Launchkey MK4 61."
+   ],
+   "name": "Keylume",
+   "description": "Unofficial Windows companion for Novation Launchkey MK4 61: MIDI lighting, piano sounds, practice tools, and desktop controls.",
+   "language": "Rust",
+   "languages": [
+    "Rust"
+   ],
+   "topics": [
+    "launchkey",
+    "lighting",
+    "midi",
+    "music"
+   ],
+   "stars": 3,
+   "forks": 0,
+   "pushed_at": "2026-12-25T17:12:16Z",
+   "homepage": "",
+   "html_url": "https://github.com/lingmulongtai/Keylume"
+  },
+  {
+   "repo": "OceanFPV",
+   "theme": "stats",
+   "name": "OceanFPV",
+   "description": "ブラウザで遊べるFPVドローン飛行ゲーム。FFTの海・航行する船・島を探索。Xbox、USB FPV送信機、キーボード・マウス対応。",
+   "language": "TypeScript",
+   "languages": [
+    "TypeScript"
+   ],
+   "topics": [
+    "browser-game",
+    "drone-simulator",
+    "fpv",
+    "gamepad"
+   ],
+   "stars": 2,
+   "forks": 1,
+   "pushed_at": "2026-11-21T21:31:35Z",
+   "homepage": "https://lingmulongtai.github.io/OceanFPV/",
+   "html_url": "https://github.com/lingmulongtai/OceanFPV"
+  },
+  {
+   "repo": "Takibi",
+   "theme": "matrix",
+   "matrix_lines": [
+    "TAKIBI",
+    "WEBGL2"
+   ],
+   "name": "Takibi",
+   "description": "Photorealistic WebGL2 twilight beach campfire with infinite procedural crackling fire and surf audio",
+   "language": "JavaScript",
+   "languages": [
+    "JavaScript"
+   ],
+   "topics": [],
+   "stars": 0,
+   "forks": 0,
+   "pushed_at": "2026-12-14T16:32:33Z",
+   "homepage": "https://lingmulongtai.github.io/Takibi/",
+   "html_url": "https://github.com/lingmulongtai/Takibi"
+  },
+  {
+   "repo": "AeroGrid-3D",
+   "theme": "orbit",
+   "name": "AeroGrid-3D",
+   "description": "Aviation-focused 3D atlas with live aircraft, satellite orbit predictions, weather layers, and a global demo.",
+   "language": "TypeScript",
+   "languages": [
+    "TypeScript"
+   ],
+   "topics": [
+    "adsb",
+    "aviation",
+    "data-visualization",
+    "flight-tracking"
+   ],
+   "stars": 0,
+   "forks": 0,
+   "pushed_at": "2026-11-29T09:23:25Z",
+   "homepage": "https://aerogrid-3d-120246363924.us-west1.run.app",
+   "html_url": "https://github.com/lingmulongtai/AeroGrid-3D"
+  }
+ ],
+ "more": [
+  {
+   "repo": "KUAS-reception",
+   "use_repo_link": true,
+   "name": "KUAS-reception",
+   "description": "京都先端科学大学のオープンキャンパス向け受付・配席アプリ。名簿管理・自動割り当て・Excel/PDF出力をブラウザ内で処理。",
+   "language": "JavaScript",
+   "languages": [
+    "JavaScript"
+   ],
+   "topics": [
+    "event-management",
+    "javascript",
+    "kuas",
+    "local-first"
+   ],
+   "stars": 4,
+   "forks": 0,
+   "pushed_at": "2026-11-21T20:56:01Z",
+   "homepage": "",
+   "html_url": "https://github.com/lingmulongtai/KUAS-reception"
+  },
+  {
+   "repo": "GlassCode",
+   "use_repo_link": true,
+   "name": "GlassCode",
+   "description": "Unofficial personal Android Liquid Glass edition forked from pingdotgg/t3code, built with the CodexBar-android UI system",
+   "language": "TypeScript",
+   "languages": [
+    "TypeScript"
+   ],
+   "topics": [],
+   "stars": 2,
+   "forks": 0,
+   "pushed_at": "2026-12-30T06:44:34Z",
+   "homepage": "",
+   "html_url": "https://github.com/lingmulongtai/GlassCode"
+  },
+  {
+   "repo": "CodexBar-android",
+   "use_repo_link": false,
+   "name": "CodexBar-android",
+   "description": "Android dashboard for AI service quotas, reset alerts, usage history, home-screen widgets, and local CLI companions.",
+   "language": "Kotlin",
+   "languages": [
+    "Kotlin"
+   ],
+   "topics": [
+    "android",
+    "android-widget",
+    "claude",
+    "codex"
+   ],
+   "stars": 2,
+   "forks": 0,
+   "pushed_at": "2026-11-21T20:44:38Z",
+   "homepage": "https://lingmulongtai.github.io/CodexBar-android/",
+   "html_url": "https://github.com/lingmulongtai/CodexBar-android"
+  },
+  {
+   "repo": "VZone",
+   "use_repo_link": true,
+   "name": "VZone",
+   "description": "Hyper-realistic 3D physics native Android pachinko simulator",
+   "language": "Kotlin",
+   "languages": [
+    "Kotlin"
+   ],
+   "topics": [],
+   "stars": 0,
+   "forks": 0,
+   "pushed_at": "2026-12-29T08:40:00Z",
+   "homepage": "",
+   "html_url": "https://github.com/lingmulongtai/VZone"
+  },
+  {
+   "repo": "KUAS-Photography-Club",
+   "use_repo_link": false,
+   "name": "KUAS-Photography-Club",
+   "description": "Activity guidelines, event planning, and operational documentation for the KUAS Photography Club.",
+   "language": "TypeScript",
+   "languages": [
+    "TypeScript"
+   ],
+   "topics": [
+    "community",
+    "documentation",
+    "event-planning",
+    "guidelines"
+   ],
+   "stars": 1,
+   "forks": 0,
+   "pushed_at": "2026-12-29T21:41:36Z",
+   "homepage": "https://kuas-photography-club.vercel.app",
+   "html_url": "https://github.com/lingmulongtai/KUAS-Photography-Club"
+  },
+  {
+   "repo": "DimToOff-windows",
+   "use_repo_link": true,
+   "name": "DimToOff-windows",
+   "description": "Windows tray utility that blanks laptop displays at minimum brightness or after inactivity while keeping the PC awake.",
+   "language": "C#",
+   "languages": [
+    "C#"
+   ],
+   "topics": [
+    "brightness",
+    "csharp",
+    "display",
+    "dotnet"
+   ],
+   "stars": 1,
+   "forks": 1,
+   "pushed_at": "2026-09-10T18:08:43Z",
+   "homepage": "",
+   "html_url": "https://github.com/lingmulongtai/DimToOff-windows"
+  }
+ ]
+}
