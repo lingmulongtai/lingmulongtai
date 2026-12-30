@@ -1,8 +1,7 @@
 name: Update profile art
 
-# Refreshes the contribution graph, stats card and achievements panel from real
-# data every day.
-# The ASCII portrait is rendered by hand (scripts/render_portrait.py).
+# Refreshes live repository cards, the contribution graph, stats card, and
+# achievements panel from real GitHub data every day.
 
 on:
   schedule:
@@ -35,6 +34,14 @@ jobs:
       - name: Fetch contribution data
         run: python scripts/fetch_contributions.py
 
+      - name: Fetch live project metadata
+        run: python scripts/fetch_repos.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Render portfolio cards
+        run: python scripts/render_portfolio.py
+
       - name: Render contribution graph
         run: python scripts/render_heatmap.py
 
@@ -51,7 +58,7 @@ jobs:
 
       - name: Commit refreshed art
         run: |
-          git add data/contributions.json data/achievements.json assets/contrib-heatmap.svg assets/stats.svg assets/achievements.svg
+          git add data/contributions.json data/achievements.json data/projects.json assets/*.svg
           if git diff --cached --quiet; then
             echo "nothing changed"
             exit 0

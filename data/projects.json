@@ -1,0 +1,273 @@
+{
+ "username": "lingmulongtai",
+ "generated_at": "2026-12-30T07:14:53Z",
+ "profile": {
+  "login": "lingmulongtai",
+  "display_name": "Ryuta",
+  "bio": "Studying Engineering in Japan",
+  "location": "Kyoto, Japan",
+  "blog": "https://my-github-portfolio-ten.vercel.app/",
+  "followers": 13,
+  "public_repos": 50,
+  "x_url": "https://x.com/lingmu_dev"
+ },
+ "total_stars": 30,
+ "featured": {
+  "repo": "KUAS-Photography-Club",
+  "display_title": "KUAS Photography Club",
+  "summary": "Official club website and interactive 3D Kyoto map built with Astro, PLATEAU, and Three.js",
+  "preview": "kuas-photography-club.jpg",
+  "name": "KUAS-Photography-Club",
+  "description": "Activity guidelines, event planning, and operational documentation for the KUAS Photography Club.",
+  "language": "TypeScript",
+  "languages": [
+   "TypeScript",
+   "JavaScript",
+   "Astro",
+   "Python"
+  ],
+  "topics": [
+   "community",
+   "documentation",
+   "event-planning",
+   "guidelines"
+  ],
+  "stars": 1,
+  "forks": 0,
+  "pushed_at": "2026-12-30T07:04:26Z",
+  "homepage": "https://kuas-photography-club.vercel.app",
+  "html_url": "https://github.com/lingmulongtai/KUAS-Photography-Club"
+ },
+ "cards": [
+  {
+   "repo": "InstaFrame",
+   "display_title": "InstaFrame",
+   "summary": "Browser-local photo and video framing with EXIF captions and HEIC batch export",
+   "preview": "instaframe.jpg",
+   "name": "InstaFrame",
+   "description": "Browser-based photo and video framing with EXIF captions, batch export, HEIC support, and local media processing.",
+   "language": "JavaScript",
+   "languages": [
+    "JavaScript"
+   ],
+   "topics": [
+    "exif",
+    "github-pages",
+    "heic",
+    "image-processing"
+   ],
+   "stars": 1,
+   "forks": 0,
+   "pushed_at": "2026-12-20T05:02:08Z",
+   "homepage": "https://lingmulongtai.github.io/InstaFrame/",
+   "html_url": "https://github.com/lingmulongtai/InstaFrame"
+  },
+  {
+   "repo": "AeroGrid-3D",
+   "display_title": "AeroGrid-3D",
+   "summary": "Real-time 3D airspace atlas tracking aircraft, satellite orbits, and weather layers",
+   "preview": "aerogrid-3d.jpg",
+   "name": "AeroGrid-3D",
+   "description": "Aviation-focused 3D atlas with live aircraft, satellite orbit predictions, weather layers, and a global demo.",
+   "language": "TypeScript",
+   "languages": [
+    "TypeScript"
+   ],
+   "topics": [
+    "adsb",
+    "aviation",
+    "data-visualization",
+    "flight-tracking"
+   ],
+   "stars": 0,
+   "forks": 0,
+   "pushed_at": "2026-11-29T09:23:25Z",
+   "homepage": "https://aerogrid-3d-120246363924.us-west1.run.app",
+   "html_url": "https://github.com/lingmulongtai/AeroGrid-3D"
+  },
+  {
+   "repo": "Keylume",
+   "display_title": "Keylume",
+   "summary": "Launchkey MK4 61 desktop companion for reactive RGB lighting and physical-modeling piano",
+   "preview": "keylume.jpg",
+   "name": "Keylume",
+   "description": "Unofficial Windows companion for Novation Launchkey MK4 61: MIDI lighting, piano sounds, practice tools, and desktop controls.",
+   "language": "Rust",
+   "languages": [
+    "Rust"
+   ],
+   "topics": [
+    "launchkey",
+    "lighting",
+    "midi",
+    "music"
+   ],
+   "stars": 3,
+   "forks": 0,
+   "pushed_at": "2026-12-25T17:12:16Z",
+   "homepage": "",
+   "html_url": "https://github.com/lingmulongtai/Keylume"
+  },
+  {
+   "repo": "Takibi",
+   "display_title": "Takibi",
+   "summary": "WebGL2 twilight shore campfire with procedural crackling fire and surf audio",
+   "preview": "takibi.jpg",
+   "name": "Takibi",
+   "description": "Photorealistic WebGL2 twilight beach campfire with infinite procedural crackling fire and surf audio",
+   "language": "JavaScript",
+   "languages": [
+    "JavaScript"
+   ],
+   "topics": [],
+   "stars": 0,
+   "forks": 0,
+   "pushed_at": "2026-12-14T16:32:33Z",
+   "homepage": "https://lingmulongtai.github.io/Takibi/",
+   "html_url": "https://github.com/lingmulongtai/Takibi"
+  },
+  {
+   "repo": "OceanFPV",
+   "display_title": "OceanFPV",
+   "summary": "Browser FPV drone flight simulator over an FFT ocean with ships and controller input",
+   "preview": "oceanfpv.jpg",
+   "name": "OceanFPV",
+   "description": "ブラウザで遊べるFPVドローン飛行ゲーム。FFTの海・航行する船・島を探索。Xbox、USB FPV送信機、キーボード・マウス対応。",
+   "language": "TypeScript",
+   "languages": [
+    "TypeScript"
+   ],
+   "topics": [
+    "browser-game",
+    "drone-simulator",
+    "fpv",
+    "gamepad"
+   ],
+   "stars": 2,
+   "forks": 1,
+   "pushed_at": "2026-11-21T21:31:35Z",
+   "homepage": "https://lingmulongtai.github.io/OceanFPV/",
+   "html_url": "https://github.com/lingmulongtai/OceanFPV"
+  },
+  {
+   "repo": "LiquidGlass-Android-Kit",
+   "display_title": "LiquidGlass Android Kit",
+   "summary": "Refractive Liquid Glass UI components and interactive starter kit for Jetpack Compose",
+   "preview": "liquidglass-android-kit.jpg",
+   "name": "LiquidGlass-Android-Kit",
+   "description": "Native Liquid Glass components and an Android starter for Jetpack Compose",
+   "language": "Kotlin",
+   "languages": [
+    "Kotlin"
+   ],
+   "topics": [],
+   "stars": 0,
+   "forks": 0,
+   "pushed_at": "2026-11-21T20:44:30Z",
+   "homepage": "https://liquid-glass-android-kit.vercel.app/",
+   "html_url": "https://github.com/lingmulongtai/LiquidGlass-Android-Kit"
+  }
+ ],
+ "more": [
+  {
+   "repo": "CodexBar-android",
+   "use_repo_link": false,
+   "summary": "Android dashboard and home-screen widgets for AI service quotas and reset alerts",
+   "name": "CodexBar-android",
+   "description": "Android dashboard for AI service quotas, reset alerts, usage history, home-screen widgets, and local CLI companions.",
+   "language": "Kotlin",
+   "languages": [
+    "Kotlin"
+   ],
+   "topics": [
+    "android",
+    "android-widget",
+    "claude",
+    "codex"
+   ],
+   "stars": 2,
+   "forks": 0,
+   "pushed_at": "2026-11-21T20:44:38Z",
+   "homepage": "https://lingmulongtai.github.io/CodexBar-android/",
+   "html_url": "https://github.com/lingmulongtai/CodexBar-android"
+  },
+  {
+   "repo": "GlassCode",
+   "use_repo_link": true,
+   "summary": "Mobile Liquid Glass client for self-hosted T3 Code servers",
+   "name": "GlassCode",
+   "description": "Unofficial personal Android Liquid Glass edition forked from pingdotgg/t3code, built with the CodexBar-android UI system",
+   "language": "TypeScript",
+   "languages": [
+    "TypeScript"
+   ],
+   "topics": [],
+   "stars": 2,
+   "forks": 0,
+   "pushed_at": "2026-12-30T06:44:34Z",
+   "homepage": "",
+   "html_url": "https://github.com/lingmulongtai/GlassCode"
+  },
+  {
+   "repo": "KUAS-reception",
+   "use_repo_link": true,
+   "summary": "Offline browser reception, seating assignment, and Excel/PDF export for open campus",
+   "name": "KUAS-reception",
+   "description": "京都先端科学大学のオープンキャンパス向け受付・配席アプリ。名簿管理・自動割り当て・Excel/PDF出力をブラウザ内で処理。",
+   "language": "JavaScript",
+   "languages": [
+    "JavaScript"
+   ],
+   "topics": [
+    "event-management",
+    "javascript",
+    "kuas",
+    "local-first"
+   ],
+   "stars": 4,
+   "forks": 0,
+   "pushed_at": "2026-11-21T20:56:01Z",
+   "homepage": "",
+   "html_url": "https://github.com/lingmulongtai/KUAS-reception"
+  },
+  {
+   "repo": "VZone",
+   "use_repo_link": true,
+   "summary": "Native Android 3D physics pachinko simulator with Filament PBR and C++20 NDK",
+   "name": "VZone",
+   "description": "Hyper-realistic 3D physics native Android pachinko simulator",
+   "language": "Kotlin",
+   "languages": [
+    "Kotlin"
+   ],
+   "topics": [],
+   "stars": 0,
+   "forks": 0,
+   "pushed_at": "2026-12-29T08:40:00Z",
+   "homepage": "",
+   "html_url": "https://github.com/lingmulongtai/VZone"
+  },
+  {
+   "repo": "DimToOff-windows",
+   "use_repo_link": true,
+   "summary": "Windows tray utility that blanks displays at minimum brightness while keeping the PC awake",
+   "name": "DimToOff-windows",
+   "description": "Windows tray utility that blanks laptop displays at minimum brightness or after inactivity while keeping the PC awake.",
+   "language": "C#",
+   "languages": [
+    "C#"
+   ],
+   "topics": [
+    "brightness",
+    "csharp",
+    "display",
+    "dotnet"
+   ],
+   "stars": 1,
+   "forks": 1,
+   "pushed_at": "2026-09-10T18:08:43Z",
+   "homepage": "",
+   "html_url": "https://github.com/lingmulongtai/DimToOff-windows"
+  }
+ ]
+}
