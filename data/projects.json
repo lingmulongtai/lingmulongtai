@@ -1,6 +1,6 @@
 {
  "username": "lingmulongtai",
- "generated_at": "2026-12-31T21:27:21Z",
+ "generated_at": "2027-01-01T21:44:38Z",
  "profile": {
   "login": "lingmulongtai",
   "display_name": "Ryuta",
@@ -11,7 +11,7 @@
   "public_repos": 55,
   "x_url": "https://x.com/lingmu_dev"
  },
- "total_stars": 30,
+ "total_stars": 32,
  "featured": {
   "repo": "KUAS-Photography-Club",
   "display_title": "KUAS Photography Club",
@@ -195,8 +195,8 @@
    "repo": "GlassCode",
    "use_repo_link": true,
    "summary": "Mobile Liquid Glass client for self-hosted T3 Code servers",
-   "name": "GlassCode",
-   "description": "Unofficial personal Android Liquid Glass edition forked from pingdotgg/t3code, built with the CodexBar-android UI system",
+   "name": "trine",
+   "description": "trine — Liquid Glass mobile client for self-hosted T3 Code servers (Android, iOS & iPad), with Threebot companions and Tama3code BLE OTA",
    "language": "TypeScript",
    "languages": [
     "TypeScript"
@@ -204,9 +204,9 @@
    "topics": [],
    "stars": 2,
    "forks": 0,
-   "pushed_at": "2026-12-31T16:40:04Z",
+   "pushed_at": "2027-01-01T21:41:10Z",
    "homepage": "",
-   "html_url": "https://github.com/lingmulongtai/GlassCode"
+   "html_url": "https://github.com/lingmulongtai/trine"
   },
   {
    "repo": "KUAS-reception",
